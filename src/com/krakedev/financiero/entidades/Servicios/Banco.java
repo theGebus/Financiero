@@ -16,7 +16,7 @@ public class Banco {
 		this.ultimoCodigo = ultimoCodigo;
 	}
 	
-	
+	//==================Crear Cuenta=========================
 	public Cuenta crearCuenta(Cliente cliente) {
 		
 		String codigoStr = ultimoCodigo + "";
@@ -25,4 +25,30 @@ public class Banco {
 		cuenta.setCliente(cliente);
 		return cuenta;
 	}
+	//=============Metodo Depositar====================
+	public boolean depositar(double monto,Cuenta cuenta) {
+		if(monto <= 0) {
+			System.out.println("El valor ingresado no es valido " + monto);
+			return false;
+		}else {
+			System.out.println("El deposito se relizo exitosamente" + monto);
+			cuenta.setSaldoActual(cuenta.getSaldoActual() + monto);
+			return true;
+			
+		}
+	}
+	//===============Metodo Retirar===================
+	
+		public boolean retirar(double monto,Cuenta cuenta) {
+			if(monto > 0 && monto <= cuenta.getSaldoActual() ){
+				System.out.println("Se realizo correctamente el retiro");
+				cuenta.setSaldoActual(cuenta.getSaldoActual() - monto);
+				return true;
+			}else {
+				System.out.println("No se realizo el retiro");
+				return false;
+			}
+		}
+
 }
+
