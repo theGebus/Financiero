@@ -17,11 +17,12 @@ public class Banco {
 	}
 	
 	
-	public void crearCuenta(Cliente cliente) {
+	public Cuenta crearCuenta(Cliente cliente) {
 		
 		String codigoStr = ultimoCodigo + "";
 		ultimoCodigo ++;
 		Cuenta cuenta = new Cuenta(codigoStr);
 		cuenta.setCliente(cliente);
+		return cuenta;
 	}
 }
